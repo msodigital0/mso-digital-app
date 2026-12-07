@@ -1,8 +1,0 @@
-*.iml
-.gradle/
-local.properties
-build/
-app/build/
-.idea/
-*.keystore
-signing-key-info.txt
