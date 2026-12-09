@@ -176,7 +176,8 @@ fun PdfViewerScreen(title: String, asset: String, lang: String, onBack: () -> Un
                 )
             }
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
-                val screenPx = with(LocalDensity.current) { maxWidth.toPx() }
+                val containerWidth = maxWidth
+                val screenPx = with(LocalDensity.current) { containerWidth.toPx() }
                 val targetPx = (screenPx * zoom).toInt().coerceAtMost(1800)
                 val hScroll = rememberScrollState()
                 Box(
@@ -186,7 +187,7 @@ fun PdfViewerScreen(title: String, asset: String, lang: String, onBack: () -> Un
                 ) {
                     LazyColumn(
                         modifier = Modifier
-                            .width(maxWidth * zoom)
+                            .width(containerWidth * zoom)
                             .fillMaxHeight()
                     ) {
                         items(book.pageCount) { i ->
