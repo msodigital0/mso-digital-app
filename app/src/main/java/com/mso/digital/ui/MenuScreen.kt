@@ -2,6 +2,7 @@ package com.mso.digital.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -41,7 +42,9 @@ private val mainButtons = listOf(
     Entry("آڈٹ کمپوز کریں", "Compose Audit", "aud"),
     Entry("نیا ریکارڈ شروع کریں", "Start New Record", "new"),
     Entry("فیصلہ جات بنانے کا طریقہ", "How to Compose Faisla Jat", "howFay"),
-    Entry("آڈٹ بنانے کا طریقہ", "How to Compose Audit", "howAudit")
+    Entry("آڈٹ بنانے کا طریقہ", "How to Compose Audit", "howAudit"),
+    Entry("مطالعہ سرکل", "Study Circle", "study"),
+    Entry("خصوصی ایام", "Special Days", "days")
 )
 
 private val menuItems = listOf(
@@ -56,13 +59,9 @@ private val menuItems = listOf(
 fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit) {
     var menuOpen by remember { mutableStateOf(false) }
     val en = lang == "en"
-    val font = if (en) null else UrduFont
+    val font = fontFor(lang)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-    ) {
+    Column(modifier = Modifier.fillMaxSize()) {
         // top bar: three dots on the left, Urdu motto
         Row(
             modifier = Modifier
@@ -78,7 +77,7 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     menuItems.forEach { item ->
                         DropdownMenuItem(
-                            text = { Text(if (en) item.en else item.ur, fontFamily = if (en) null else UrduFont) },
+                            text = { Text(if (en) item.en else item.ur, fontFamily = font) },
                             onClick = {
                                 menuOpen = false
                                 onOpen(item.key)
@@ -101,12 +100,15 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 fontFamily = UrduFont,
                 fontSize = 18.sp,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = androidx.compose.ui.text.style.TextAlign.End
+                textAlign = TextAlign.End
             )
         }
 
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
@@ -116,7 +118,7 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 fontSize = 20.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = androidx.compose.ui.text.style.TextAlign.End
+                textAlign = TextAlign.End
             )
             mainButtons.forEachIndexed { index, item ->
                 val primary = index < 2
@@ -132,21 +134,22 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 ) {
                     Text(
                         text = if (en) item.en else item.ur,
-                        fontFamily = if (en) null else UrduFont,
+                        fontFamily = font,
                         fontSize = 18.sp
                     )
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
+
+        // footer (small)
         Text(
             text = "Created by Sudheer Ahmad",
-            fontSize = 13.sp,
-            color = Color(0xFF555555),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            color = Color(0xFF6B7280),
+            fontSize = 11.sp,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 16.dp)
+                .padding(vertical = 8.dp),
+            textAlign = TextAlign.Center
         )
     }
 }
