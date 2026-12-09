@@ -35,26 +35,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// All values typed or chosen while making one minutes (فیصلہ جات).
-class FayForm {
-    var district by mutableStateOf("")
-    var ref by mutableStateOf("")
-    var date by mutableStateOf("")
-    var day by mutableStateOf("")
-    var bajanib by mutableStateOf("")
-    var maqam by mutableStateOf("")
-    var waqt by mutableStateOf("")
-    var tilawat by mutableStateOf("")
-    var zair by mutableStateOf("")
-    var session by mutableStateOf("")
-    var ijlas by mutableStateOf("")
-    var qisam by mutableStateOf("عاملہ")
-}
-
 // Page 1: choose the district. Its letterhead is shown below the choice.
 @Composable
 fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
     val context = LocalContext.current
+    var selectedKey by remember {
+        mutableStateOf(
+            if (form.district in DISTRICTS_EN.indices) letterheadKeyOf(form.district) else ""
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -72,19 +62,23 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
         )
         Spacer(Modifier.height(12.dp))
 
-        districtList.forEach { d ->
-            val chosen = form.district == d.key
+        DISTRICTS.forEachIndexed { idx, label ->
+            val key = letterheadKeyOf(idx)
+            val chosen = form.district == idx && selectedKey == key
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(if (chosen) NavyBlue else Color.White)
-                    .clickable { form.district = d.key }
+                    .clickable {
+                        selectedKey = key
+                        Store.updFay { it.copy(district = idx) }
+                    }
                     .padding(14.dp)
             ) {
                 Text(
-                    text = d.label,
+                    text = label,
                     fontFamily = UrduFont,
                     fontSize = 18.sp,
                     color = if (chosen) Color.White else NavyBlue,
@@ -94,9 +88,9 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             }
         }
 
-        if (form.district.isNotEmpty()) {
-            val letterhead = remember(form.district) {
-                loadDrawableBitmap(context, "letterhead_${form.district}", 2)
+        if (selectedKey.isNotEmpty()) {
+            val letterhead = remember(selectedKey) {
+                loadDrawableBitmap(context, "letterhead_$selectedKey", 2)
             }
             Spacer(Modifier.height(16.dp))
             Text(
@@ -138,7 +132,7 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
         ) {
             Button(
                 onClick = onNext,
-                enabled = form.district.isNotEmpty(),
+                enabled = selectedKey.isNotEmpty(),
                 modifier = Modifier
                     .weight(1f)
                     .height(50.dp)
@@ -177,16 +171,15 @@ fun DetailsScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             textAlign = TextAlign.End
         )
 
-        DetailField("حوالہ نمبر", form.ref) { form.ref = it }
-        DetailField("تاریخ", form.date) { form.date = it }
-        DetailField("بروز (دن)", form.day) { form.day = it }
-        DetailField("بجانب", form.bajanib) { form.bajanib = it }
-        DetailField("مقام", form.maqam) { form.maqam = it }
-        DetailField("وقت (جیسے لکھنا ہے ویسے لکھیں)", form.waqt) { form.waqt = it }
-        DetailField("تلاوت", form.tilawat) { form.tilawat = it }
-        DetailField("زیر صدارت (نام اور عہدہ، عہدہ قوسین میں)", form.zair) { form.zair = it }
-        DetailField("سیشن", form.session) { form.session = it }
-        DetailField("اجلاس نمبر", form.ijlas) { form.ijlas = it }
+        DetailField("حوالہ نمبر", form.ref) { v -> Store.updFay { it.copy(ref = v) } }
+        DetailField("تاریخ", form.date) { v -> Store.updFay { it.copy(date = v) } }
+        DetailField("بجانب", form.to) { v -> Store.updFay { it.copy(to = v) } }
+        DetailField("مقام", form.place) { v -> Store.updFay { it.copy(place = v) } }
+        DetailField("وقت (جیسے لکھنا ہے ویسے لکھیں)", form.time) { v -> Store.updFay { it.copy(time = v) } }
+        DetailField("تلاوت", form.recitation) { v -> Store.updFay { it.copy(recitation = v) } }
+        DetailField("زیر صدارت (نام اور عہدہ، عہدہ قوسین میں)", form.presided) { v -> Store.updFay { it.copy(presided = v) } }
+        DetailField("سیشن", form.session) { v -> Store.updFay { it.copy(session = v) } }
+        DetailField("اجلاس نمبر", form.number) { v -> Store.updFay { it.copy(number = v) } }
 
         Spacer(Modifier.height(12.dp))
         Text(
@@ -201,10 +194,10 @@ fun DetailsScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("عاملہ", "شوری").forEach { kind ->
+            listOf("عاملہ", "شوری").forEachIndexed { idx, kind ->
                 FilterChip(
-                    selected = form.qisam == kind,
-                    onClick = { form.qisam = kind },
+                    selected = form.kind == idx,
+                    onClick = { Store.updFay { it.copy(kind = idx) } },
                     label = { Text(kind, fontFamily = UrduFont, fontSize = 16.sp) }
                 )
             }
