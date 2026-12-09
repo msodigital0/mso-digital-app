@@ -14,6 +14,11 @@ val DISTRICTS_EN: List<String> = listOf("Central", "Keamari", "Korangi", "East",
 val DAYS_UR: List<String> = listOf("اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ")
 const val FIRST_AGENDA = "سابقہ کارکردگی"
 
+fun letterheadKeyOf(districtIndex: Int): String {
+    val idx = districtIndex.coerceIn(0, DISTRICTS_EN.lastIndex)
+    return DISTRICTS_EN[idx].lowercase(Locale.US)
+}
+
 data class Agenda(
     val title: String = "",
     val decision: String = "",
