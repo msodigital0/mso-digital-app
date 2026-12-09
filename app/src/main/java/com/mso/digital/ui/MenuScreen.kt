@@ -138,5 +138,15 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 }
             }
         }
+        Spacer(Modifier.height(24.dp))
+        Text(
+            text = "Created by Sudheer Ahmad",
+            fontSize = 13.sp,
+            color = Color(0xFF555555),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        )
     }
 }
