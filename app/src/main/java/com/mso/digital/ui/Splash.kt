@@ -32,6 +32,7 @@ fun SplashScreen(onDone: () -> Unit) {
     }
 
     Box(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
@@ -41,6 +42,7 @@ fun SplashScreen(onDone: () -> Unit) {
             Image(
                 bitmap = ad,
                 contentDescription = null,
+    Box(
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Fit
             )
@@ -48,6 +50,7 @@ fun SplashScreen(onDone: () -> Unit) {
             Image(
                 painter = painterResource(id = R.mipmap.ic_launcher),
                 contentDescription = null,
+    Box(
                 modifier = Modifier.size(160.dp)
             )
         }
