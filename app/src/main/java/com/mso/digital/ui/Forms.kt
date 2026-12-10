@@ -79,7 +79,7 @@ private fun AgendaCard(
                 color = NavyBlue,
                 fontSize = 17.sp,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
             if (index == 0) {
                 Text(
@@ -87,7 +87,7 @@ private fun AgendaCard(
                     fontFamily = UrduFont,
                     fontSize = 18.sp,
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End
+                    textAlign = TextAlign.Start
                 )
             } else {
                 Field(
@@ -166,13 +166,13 @@ fun FayScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
             Text(
                 text = tr(lang, "بجانب : ", "To : ") + autoTo(f.kind),
                 fontFamily = fontFor(lang), fontSize = 17.sp, color = NavyBlue,
-                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.End
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Start
             )
             DistrictPicker(lang, f.district) { v -> Store.updFay { it.copy(district = v) } }
             Text(
                 text = tr(lang, "منجانب : ناظم عمومی ایم ایس او ضلع ", "From : General Secretary MSO ") + tr(lang, DISTRICTS[f.district.coerceIn(0, 6)], DISTRICTS_EN[f.district.coerceIn(0, 6)]),
                 fontFamily = fontFor(lang), fontSize = 17.sp, color = NavyBlue,
-                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.End
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Start
             )
             Field(
                 label = tr(lang, "حوالہ نمبر", "Reference no."),
@@ -326,11 +326,6 @@ private fun RowsEditor(
                 modifier = Modifier.padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = {
-                    if (rows.size > 1) onChange(rows.filterIndexed { j, _ -> j != i })
-                }) {
-                    Text("×", fontSize = 24.sp, color = Color(0xFFB00020))
-                }
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Field(
                         label = labelA + " " + (i + 1).toString(),
@@ -345,6 +340,11 @@ private fun RowsEditor(
                         lang = lang,
                         keyboard = KeyboardType.Number
                     )
+                }
+                TextButton(onClick = {
+                    if (rows.size > 1) onChange(rows.filterIndexed { j, _ -> j != i })
+                }) {
+                    Text("×", fontSize = 24.sp, color = Color(0xFFB00020))
                 }
             }
         }
@@ -402,7 +402,7 @@ fun AuditScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
                 fontSize = 17.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
 
             RowsEditor(
@@ -417,7 +417,7 @@ fun AuditScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
                 fontSize = 17.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
 
             if (exp > inc) {
@@ -458,7 +458,7 @@ fun AuditScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
                     fontSize = 17.sp,
                     color = NavyBlue,
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End
+                    textAlign = TextAlign.Start
                 )
             }
 

@@ -30,7 +30,7 @@ fun PlaceholderScreen(title: String, body: String, onBack: () -> Unit) {
             fontSize = 22.sp,
             color = NavyBlue,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
         Text(
             text = body,
@@ -39,7 +39,7 @@ fun PlaceholderScreen(title: String, body: String, onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
         Button(
             onClick = onBack,

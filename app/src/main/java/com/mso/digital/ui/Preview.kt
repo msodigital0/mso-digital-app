@@ -107,7 +107,7 @@ fun PreviewScreen(kind: String, recordId: Long, lang: String, onBack: () -> Unit
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(10.dp),
-                        textAlign = TextAlign.End
+                        textAlign = TextAlign.Start
                     )
                 }
             }

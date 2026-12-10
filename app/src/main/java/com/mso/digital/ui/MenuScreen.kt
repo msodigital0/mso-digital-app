@@ -70,6 +70,15 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 .padding(horizontal = 8.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Text(
+                text = "ہم نئے عزم سے بنیاد سحر رکھتے ہیں",
+                color = Color.White,
+                fontFamily = UrduFont,
+                fontSize = 18.sp,
+                modifier = Modifier.weight(1f),
+                textAlign = if (en) TextAlign.Start else TextAlign.End
+            )
+            Spacer(Modifier.width(4.dp))
             Box {
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(Icons.Default.MoreVert, contentDescription = null, tint = Color.White)
@@ -93,15 +102,6 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                     )
                 }
             }
-            Spacer(Modifier.width(4.dp))
-            Text(
-                text = "ہم نئے عزم سے بنیاد سحر رکھتے ہیں",
-                color = Color.White,
-                fontFamily = UrduFont,
-                fontSize = 18.sp,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
-            )
         }
 
         Column(
@@ -118,7 +118,7 @@ fun MenuScreen(lang: String, onOpen: (String) -> Unit, onToggleLang: () -> Unit)
                 fontSize = 20.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
             mainButtons.forEachIndexed { index, item ->
                 val primary = index < 2

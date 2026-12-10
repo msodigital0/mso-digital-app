@@ -34,7 +34,7 @@ fun SplashScreen(onDone: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White),
+            .background(Color.White)
         contentAlignment = Alignment.Center
     ) {
         if (ad != null) {

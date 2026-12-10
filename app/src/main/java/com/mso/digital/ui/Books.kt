@@ -226,7 +226,7 @@ fun StudyCircleScreen(lang: String, onBack: () -> Unit, onOpen: (String) -> Unit
                     fontFamily = fontFor(lang),
                     fontSize = 17.sp,
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End
+                    textAlign = TextAlign.Start
                 )
             }
             list.forEachIndexed { i, b ->
@@ -255,22 +255,22 @@ fun SpecialDaysScreen(lang: String, onBack: () -> Unit) {
             item {
                 Row(modifier = Modifier.fillMaxWidth().background(ButtonLight).border(0.5.dp, Color.Gray)) {
                     Text(
-                        text = "خصوصی دن",
-                        fontFamily = UrduFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp,
-                        modifier = Modifier
-                            .weight(0.64f)
-                            .padding(8.dp),
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
                         text = "تاریخ",
                         fontFamily = UrduFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         modifier = Modifier
                             .weight(0.36f)
+                            .padding(8.dp),
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = "خصوصی دن",
+                        fontFamily = UrduFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        modifier = Modifier
+                            .weight(0.64f)
                             .padding(8.dp),
                         textAlign = TextAlign.Center
                     )
@@ -281,15 +281,6 @@ fun SpecialDaysScreen(lang: String, onBack: () -> Unit) {
                 if (r.kind == 0) {
                     Row(modifier = Modifier.fillMaxWidth().background(Color.White).border(0.5.dp, Color.Gray)) {
                         Text(
-                            text = r.b,
-                            fontFamily = UrduFont,
-                            fontSize = 16.sp,
-                            modifier = Modifier
-                                .weight(0.64f)
-                                .padding(8.dp),
-                            textAlign = TextAlign.End
-                        )
-                        Text(
                             text = r.a,
                             fontFamily = UrduFont,
                             fontSize = 16.sp,
@@ -297,6 +288,15 @@ fun SpecialDaysScreen(lang: String, onBack: () -> Unit) {
                                 .weight(0.36f)
                                 .padding(8.dp),
                             textAlign = TextAlign.Center
+                        )
+                        Text(
+                            text = r.b,
+                            fontFamily = UrduFont,
+                            fontSize = 16.sp,
+                            modifier = Modifier
+                                .weight(0.64f)
+                                .padding(8.dp),
+                            textAlign = TextAlign.End
                         )
                     }
                 } else {

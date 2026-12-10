@@ -58,7 +58,7 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             fontSize = 22.sp,
             color = NavyBlue,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
         Spacer(Modifier.height(12.dp))
 
@@ -83,7 +83,7 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
                     fontSize = 18.sp,
                     color = if (chosen) Color.White else NavyBlue,
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End
+                    textAlign = TextAlign.Start
                 )
             }
         }
@@ -100,7 +100,7 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
                 fontSize = 18.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
             if (letterhead != null) {
                 Image(
@@ -119,7 +119,7 @@ fun DistrictScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
                     fontSize = 16.sp,
                     color = Color(0xFFAA3333),
                     modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End
+                    textAlign = TextAlign.Start
                 )
             }
         }
@@ -168,7 +168,7 @@ fun DetailsScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             fontSize = 22.sp,
             color = NavyBlue,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
 
         DetailField("حوالہ نمبر", form.ref) { v -> Store.updFay { it.copy(ref = v) } }
@@ -188,7 +188,7 @@ fun DetailsScreen(form: FayForm, onBack: () -> Unit, onNext: () -> Unit) {
             fontSize = 16.sp,
             color = NavyBlue,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),

@@ -112,7 +112,7 @@ fun SectionTitle(text: String, lang: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 8.dp),
-        textAlign = TextAlign.End
+        textAlign = TextAlign.Start
     )
 }
 
@@ -127,7 +127,7 @@ fun DistrictPicker(lang: String, selected: Int, onSelect: (Int) -> Unit) {
             color = NavyBlue,
             fontSize = 14.sp,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.End
+            textAlign = TextAlign.Start
         )
         Box {
             Button(
@@ -206,7 +206,7 @@ fun InfoScreen(title: String, body: String, lang: String, onBack: () -> Unit) {
                 fontFamily = fontFor(lang),
                 fontSize = 18.sp,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
         }
     }

@@ -63,7 +63,7 @@ fun RecordsScreen(
                 fontSize = 16.sp,
                 color = NavyBlue,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.End
+                textAlign = TextAlign.Start
             )
             Field(
                 label = tr(lang, "تلاش (اجلاس نمبر یا نام)", "Search (meeting no. or name)"),
@@ -96,14 +96,14 @@ fun RecordsScreen(
                                 fontFamily = UrduFont,
                                 fontSize = 17.sp,
                                 modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.End
+                                textAlign = TextAlign.Start
                             )
                             Text(
                                 text = fmt.format(Date(r.created)),
                                 fontSize = 12.sp,
                                 color = Color.Gray,
                                 modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.End
+                                textAlign = TextAlign.Start
                             )
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
