@@ -45,14 +45,29 @@ fun ScreenFrame(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        Row(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(NavyBlue)
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 4.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center
         ) {
-            TextButton(onClick = onBack) {
+            // The title is always centered; the back button sits at the start of the
+            // layout direction: right in Urdu, left in English.
+            Text(
+                text = title,
+                color = Color.White,
+                fontFamily = fontFor(lang),
+                fontSize = 18.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 96.dp),
+                textAlign = TextAlign.Center
+            )
+            TextButton(
+                onClick = onBack,
+                modifier = Modifier.align(Alignment.CenterStart)
+            ) {
                 Text(
                     text = tr(lang, "واپس", "Back"),
                     color = Color.White,
@@ -60,14 +75,6 @@ fun ScreenFrame(
                     fontSize = 16.sp
                 )
             }
-            Text(
-                text = title,
-                color = Color.White,
-                fontFamily = fontFor(lang),
-                fontSize = 18.sp,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End
-            )
         }
         content()
     }
@@ -169,17 +176,19 @@ fun RadioRow(options: List<String>, selected: Int, lang: String, onSelect: (Int)
 fun Stepper(label: String, value: Int, min: Int, max: Int, lang: String, onChange: (Int) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.End,
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(onClick = { if (value > min) onChange(value - 1) }) {
-            Text("−", fontSize = 24.sp)
-        }
-        Text("$value", fontSize = 18.sp)
-        TextButton(onClick = { if (value < max) onChange(value + 1) }) {
-            Text("+", fontSize = 24.sp)
-        }
         Text(label, fontFamily = fontFor(lang), fontSize = 16.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { if (value > min) onChange(value - 1) }) {
+                Text("−", fontSize = 24.sp)
+            }
+            Text("$value", fontSize = 18.sp)
+            TextButton(onClick = { if (value < max) onChange(value + 1) }) {
+                Text("+", fontSize = 24.sp)
+            }
+        }
     }
 }
 

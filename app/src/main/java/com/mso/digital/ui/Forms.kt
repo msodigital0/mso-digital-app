@@ -29,6 +29,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.sp
 
 @Composable
@@ -104,7 +107,7 @@ private fun AgendaCard(
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(tr(lang, "ٹیبل شامل کریں", "Add table"), fontFamily = fontFor(lang), fontSize = 16.sp)
@@ -113,19 +116,22 @@ private fun AgendaCard(
             if (a.hasTable) {
                 Stepper(tr(lang, "قطاریں", "Rows"), a.rows, 1, 15, lang) { onChange(a.copy(rows = it)) }
                 Stepper(tr(lang, "کالم", "Columns"), a.cols, 1, 15, lang) { onChange(a.copy(cols = it)) }
-                Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                    Column {
-                        for (r in 0 until a.rows) {
-                            Row {
-                                for (c in 0 until a.cols) {
-                                    OutlinedTextField(
-                                        value = a.cell(r, c),
-                                        onValueChange = { v -> onChange(a.withCell(r, c, v)) },
-                                        modifier = Modifier.width(110.dp),
-                                        singleLine = true,
-                                        textStyle = TextStyle(fontFamily = fontFor(lang), fontSize = 16.sp),
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
-                                    )
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                        Column {
+                            for (r in 0 until a.rows) {
+                                Row {
+                                    val order = if (lang == "ur") (a.cols - 1 downTo 0) else (0 until a.cols)
+                                    for (c in order) {
+                                        OutlinedTextField(
+                                            value = a.cell(r, c),
+                                            onValueChange = { v -> onChange(a.withCell(r, c, v)) },
+                                            modifier = Modifier.width(110.dp),
+                                            singleLine = true,
+                                            textStyle = TextStyle(fontFamily = fontFor(lang), fontSize = 16.sp),
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+                                        )
+                                    }
                                 }
                             }
                         }
