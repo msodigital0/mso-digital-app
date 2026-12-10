@@ -163,7 +163,9 @@ fun screenTitle(key: String, lang: String): String = when (key) {
 }
 
 fun screenBody(key: String, lang: String): String = when (key) {
-    "about", "fin", "train", "contact", "howFay", "howAudit" ->
+    "howFay" -> HOW_FAY_TEXT
+    "howAudit" -> HOW_AUDIT_TEXT
+    "about", "fin", "train", "contact" ->
         tr(lang, "اس کا متن بعد میں شامل کیا جائے گا۔", "Its text will be added later.")
     else -> ""
 }
