@@ -2,7 +2,6 @@ package com.mso.digital.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -20,15 +19,15 @@ import com.mso.digital.R
 import kotlinx.coroutines.delay
 
 // First screen after opening the app. It shows the advertisement image
-// (file: app/src/main/res/drawable-nodpi/splash_ad.jpg). Until that file is added,
-// the app icon is shown instead.
+// (file: app/src/main/res/drawable-nodpi/splash_ad.jpg) for 4 seconds.
+// If the file is missing, the app icon is shown instead.
 @Composable
 fun SplashScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val ad = remember { loadDrawableBitmap(context, "splash_ad", 1) }
 
     LaunchedEffect(Unit) {
-        delay(3000)
+        delay(4000)
         onDone()
     }
 
@@ -36,7 +35,6 @@ fun SplashScreen(onDone: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
-            .clickable { onDone() },
         contentAlignment = Alignment.Center
     ) {
         if (ad != null) {

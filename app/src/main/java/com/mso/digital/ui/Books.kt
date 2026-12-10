@@ -54,7 +54,9 @@ import java.io.File
 class Book(val key: String, val title: String, val asset: String)
 
 val BOOKS: List<Book> = listOf(
-    Book("rahnumai", "رہنمائے کارکن", "books/rahnumai_karkun.pdf")
+    Book("rahnumai", "رہنمائے کارکن", "books/rahnumai_karkun.pdf"),
+    Book("karkun_ausaf", "کارکن کے اوصاف", "books/karkun_ke_ausaf.pdf"),
+    Book("manshoor", "منشور MSO", "books/manshoor_mso.pdf")
 )
 
 // ---------- PDF reader (inside the app, no browser) ----------

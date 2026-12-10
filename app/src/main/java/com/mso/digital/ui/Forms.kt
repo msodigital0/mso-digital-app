@@ -20,6 +20,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -151,7 +152,22 @@ fun FayScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            SectionTitle(tr(lang, "اجلاس کی قسم", "Meeting type"), lang)
+            RadioRow(listOf(tr(lang, "عاملہ", "Amila"), tr(lang, "شوریٰ", "Shura")), f.kind, lang) { v ->
+                Store.updFay { it.copy(kind = v, to = autoTo(v)) }
+            }
+            LaunchedEffect(f.kind) { Store.updFay { it.copy(to = autoTo(it.kind)) } }
+            Text(
+                text = tr(lang, "بجانب : ", "To : ") + autoTo(f.kind),
+                fontFamily = fontFor(lang), fontSize = 17.sp, color = NavyBlue,
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.End
+            )
             DistrictPicker(lang, f.district) { v -> Store.updFay { it.copy(district = v) } }
+            Text(
+                text = tr(lang, "منجانب : ناظم عمومی ایم ایس او ضلع ", "From : General Secretary MSO ") + tr(lang, DISTRICTS[f.district.coerceIn(0, 6)], DISTRICTS_EN[f.district.coerceIn(0, 6)]),
+                fontFamily = fontFor(lang), fontSize = 17.sp, color = NavyBlue,
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.End
+            )
             Field(
                 label = tr(lang, "حوالہ نمبر", "Reference no."),
                 value = f.ref,
@@ -160,10 +176,6 @@ fun FayScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
             )
             DateRow(lang, tr(lang, "تاریخ (مثلاً 21-08-2026)", "Date (e.g. 21-08-2026)"), f.date) { v ->
                 Store.updFay { it.copy(date = v) }
-            }
-            SectionTitle(tr(lang, "اجلاس کی قسم", "Meeting type"), lang)
-            RadioRow(listOf(tr(lang, "عاملہ", "Amila"), tr(lang, "شوریٰ", "Shura")), f.kind, lang) { v ->
-                Store.updFay { it.copy(kind = v) }
             }
             Field(
                 label = tr(lang, "اجلاس نمبر", "Meeting no."),
@@ -176,12 +188,6 @@ fun FayScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
                 label = tr(lang, "سیشن", "Session"),
                 value = f.session,
                 onChange = { v -> Store.updFay { it.copy(session = v) } },
-                lang = lang
-            )
-            Field(
-                label = tr(lang, "بجانب", "To"),
-                value = f.to,
-                onChange = { v -> Store.updFay { it.copy(to = v) } },
                 lang = lang
             )
             Field(
@@ -470,3 +476,6 @@ fun AuditScreen(lang: String, onBack: () -> Unit, onPreview: () -> Unit) {
         }
     }
 }
+
+// اجلاس کی قسم کے مطابق بجانب کا خودکار متن
+fun autoTo(kind: Int): String = if (kind == 0) "اراکین مجلس عاملہ" else "اراکین مجلس شوریٰ"

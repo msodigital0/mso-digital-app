@@ -17,6 +17,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import android.widget.Toast
 
 @Composable
@@ -25,7 +28,9 @@ fun MsoApp() {
     var stackStr by rememberSaveable { mutableStateOf("menu") }
     var lang by rememberSaveable { mutableStateOf("ur") }
 
+    val direction = if (lang == "en") LayoutDirection.Ltr else LayoutDirection.Rtl
     MaterialTheme {
+        CompositionLocalProvider(LocalLayoutDirection provides direction) {
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -43,6 +48,7 @@ fun MsoApp() {
                     onToggleLang = { lang = if (lang == "ur") "en" else "ur" }
                 )
             }
+        }
         }
     }
 }
