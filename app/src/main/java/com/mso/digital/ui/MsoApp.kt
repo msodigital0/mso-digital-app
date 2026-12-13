@@ -107,6 +107,8 @@ private fun AppBody(
                 push(rec.type)
             }
         )
+    } else if (screen == "train") {
+        TrainingScreen(lang) { pop() }
     } else if (screen == "study") {
         StudyCircleScreen(lang, { pop() }) { key -> push("book:" + key) }
     } else if (screen.startsWith("book:")) {

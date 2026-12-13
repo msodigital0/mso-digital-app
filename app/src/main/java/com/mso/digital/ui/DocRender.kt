@@ -124,7 +124,8 @@ class RowBlock(
     private val xs: List<Float>,
     private val ws: List<Float>,
     private val bordered: Boolean,
-    private val shaded: Boolean
+    private val shaded: Boolean,
+    private val fill: Int? = null
 ) : Block() {
     private val h: Float = computeHeight()
 
@@ -139,6 +140,10 @@ class RowBlock(
     override fun draw(c: Canvas, y: Float) {
         for (i in cells.indices) {
             if (shaded) c.drawRect(xs[i], y, xs[i] + ws[i], y + h, SHADE)
+            if (fill != null) {
+                val fp = Paint().apply { style = Paint.Style.FILL; color = fill }
+                c.drawRect(xs[i], y, xs[i] + ws[i], y + h, fp)
+            }
             if (bordered) c.drawRect(xs[i], y, xs[i] + ws[i], y + h, BORDER)
             c.save()
             c.translate(xs[i] + 6f, y + 8f)
@@ -181,7 +186,8 @@ object DocBuilder {
     // one row of columns; logical column 0 is at the RIGHT (Urdu order)
     private fun columns(
         ctx: Context, texts: List<String>, fractions: List<Float>, size: Float,
-        bold: Boolean, bordered: Boolean, shaded: Boolean, align: Layout.Alignment
+        bold: Boolean, bordered: Boolean, shaded: Boolean, align: Layout.Alignment,
+        fill: Int? = null
     ): RowBlock {
         val p = mkPaint(ctx, size, bold)
         var total = 0f
@@ -197,7 +203,7 @@ object DocBuilder {
             ws.add(w)
             lays.add(mkLayout(texts[i], p, w - 12f, align))
         }
-        return RowBlock(lays, xs, ws, bordered, shaded)
+        return RowBlock(lays, xs, ws, bordered, shaded, fill)
     }
 
     private fun v(s: String): String = if (s.isBlank()) BLANK else s.trim()
@@ -247,21 +253,33 @@ object DocBuilder {
         // opening sentence
         val day = weekdayOf(f.date)
         val parts = presidedParts(f.presided)
-        val role = if (parts.first.isNotBlank()) parts.first + " " else ""
-        val name = if (parts.second.isBlank()) BLANK else parts.second
+        val hasBrackets = parts.first.isNotBlank()
+        val presName = if (hasBrackets) parts.first else parts.second
+        val presRole = if (hasBrackets) parts.second else ""
+        val name = if (presName.isBlank()) BLANK else presName
+        val roleText = if (presRole.isBlank()) "" else " (" + presRole + ")"
         val timeText = if (f.time.isBlank()) "" else f.time.trim() + " "
         val opening = "مسلم اسٹوڈنٹس آرگنائزیشن ضلع $dist کی مجلس $kindWord کا اجلاس بتاریخ " +
             v(f.date) + " بروز " + (if (day.isEmpty()) BLANK else day) + " " + timeText +
-            "مقام " + v(f.place) + " میں " + role + "برادر " + name + " کی زیر صدارت منعقد ہوا۔"
+            "مقام " + v(f.place) + " میں زیر صدارت برادر " + name + roleText + " منعقد ہوا۔"
         many(paragraph(ctx, opening, 32f, false, Layout.Alignment.ALIGN_NORMAL))
         groups.add(listOf<Block>(GapBlock(20f)))
+
+        // agenda list: the word ایجنڈا once, then every agenda with its number; دیگر امور is always the last one
+        many(paragraph(ctx, "ایجنڈا", 34f, true, Layout.Alignment.ALIGN_NORMAL))
+        f.agendas.forEachIndexed { idx, a ->
+            val listTitle = if (idx == 0) FIRST_AGENDA else a.title.trim()
+            many(paragraph(ctx, (idx + 1).toString() + "۔ " + listTitle, 30f, false, Layout.Alignment.ALIGN_NORMAL))
+        }
+        many(paragraph(ctx, (f.agendas.size + 1).toString() + "۔ دیگر امور", 30f, false, Layout.Alignment.ALIGN_NORMAL))
+        groups.add(listOf<Block>(GapBlock(12f)))
 
         // agendas
         f.agendas.forEachIndexed { idx, a ->
             val title = if (idx == 0) FIRST_AGENDA else a.title.trim()
             val heading = paragraph(
                 ctx,
-                "ایجنڈا نمبر " + (idx + 1).toString() + (if (title.isEmpty()) "" else ": $title"),
+                (idx + 1).toString() + "۔ " + title,
                 34f, true, Layout.Alignment.ALIGN_NORMAL
             )
             val decision = paragraph(ctx, a.decision.trim(), 32f, false, Layout.Alignment.ALIGN_NORMAL)
@@ -279,9 +297,15 @@ object DocBuilder {
                 for (r in 0 until rows) {
                     val cellTexts = ArrayList<String>()
                     for (c in 0 until cols) cellTexts.add(a.cell(r, c))
-                    groups.add(
-                        listOf<Block>(columns(ctx, cellTexts, fr, size, false, true, false, Layout.Alignment.ALIGN_CENTER))
-                    )
+                    if (r == 0) {
+                        groups.add(
+                            listOf<Block>(columns(ctx, cellTexts, fr, size * 1.25f, true, true, false, Layout.Alignment.ALIGN_CENTER, AColor.rgb(135, 206, 235)))
+                        )
+                    } else {
+                        groups.add(
+                            listOf<Block>(columns(ctx, cellTexts, fr, size, false, true, false, Layout.Alignment.ALIGN_CENTER))
+                        )
+                    }
                 }
             }
             groups.add(listOf<Block>(GapBlock(16f)))
