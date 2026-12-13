@@ -61,8 +61,7 @@ val BOOKS: List<Book> = listOf(
     Book("kawaif_shia", "کوائف شیعہ", "books/kawaif_shia_ghulam_mustafa.pdf"),
     Book("char_taare", "چار تارے", "books/char_taare.pdf"),
     Book("difa_sahaba", "دفاع صحابہ کرام", "books/difa_sahaba.pdf"),
-    Book("maqam_sahaba", "مقام صحابہ", "books/maqam_sahaba_mufti_shafi.pdf"),
-    Book("tanzimi_hamsafar", "تنظیمی ہمسفر", "books/tanzimi_hamsafar.pdf")
+    Book("maqam_sahaba", "مقام صحابہ", "books/maqam_sahaba_mufti_shafi.pdf")
 )
 
 // ---------- PDF reader (inside the app, no browser) ----------
