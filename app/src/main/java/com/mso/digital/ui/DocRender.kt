@@ -267,11 +267,17 @@ object DocBuilder {
 
         // agenda list: the word ایجنڈا once, then every agenda with its number; دیگر امور is always the last one
         many(paragraph(ctx, "ایجنڈا", 34f, true, Layout.Alignment.ALIGN_NORMAL))
+        val listItems = ArrayList<String>()
         f.agendas.forEachIndexed { idx, a ->
             val listTitle = if (idx == 0) FIRST_AGENDA else a.title.trim()
-            many(paragraph(ctx, (idx + 1).toString() + "۔ " + listTitle, 30f, false, Layout.Alignment.ALIGN_NORMAL))
+            listItems.add((idx + 1).toString() + "۔ " + listTitle)
         }
-        many(paragraph(ctx, (f.agendas.size + 1).toString() + "۔ دیگر امور", 30f, false, Layout.Alignment.ALIGN_NORMAL))
+        listItems.add((f.agendas.size + 1).toString() + "۔ دیگر امور")
+        // the list runs in rows: 1 then 2 beside it, then 3 beside 2, and so on
+        for (start in listItems.indices step 3) {
+            val rowItems = listItems.subList(start, minOf(start + 3, listItems.size))
+            groups.add(listOf<Block>(columns(ctx, rowItems, List(rowItems.size) { 1f }, 28f, false, false, false, Layout.Alignment.ALIGN_NORMAL)))
+        }
         groups.add(listOf<Block>(GapBlock(12f)))
 
         // agendas
