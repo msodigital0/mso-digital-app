@@ -56,7 +56,13 @@ class Book(val key: String, val title: String, val asset: String)
 val BOOKS: List<Book> = listOf(
     Book("rahnumai", "رہنمائے کارکن", "books/rahnumai_karkun.pdf"),
     Book("karkun_ausaf", "کارکن کے اوصاف", "books/karkun_ke_ausaf.pdf"),
-    Book("manshoor", "منشور MSO", "books/manshoor_mso.pdf")
+    Book("manshoor", "منشور MSO", "books/manshoor_mso.pdf"),
+    Book("islam_aqaid", "اسلام کے بنیادی عقائد", "books/islam_bunyadi_aqaid.pdf"),
+    Book("kawaif_shia", "کوائف شیعہ", "books/kawaif_shia_ghulam_mustafa.pdf"),
+    Book("char_taare", "چار تارے", "books/char_taare.pdf"),
+    Book("difa_sahaba", "دفاع صحابہ کرام", "books/difa_sahaba.pdf"),
+    Book("maqam_sahaba", "مقام صحابہ", "books/maqam_sahaba_mufti_shafi.pdf"),
+    Book("tanzimi_hamsafar", "تنظیمی ہمسفر", "books/tanzimi_hamsafar.pdf")
 )
 
 // ---------- PDF reader (inside the app, no browser) ----------
